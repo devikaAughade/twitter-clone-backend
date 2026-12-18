@@ -1,3 +1,4 @@
+require('dotenv').config()
 const express = require('express')
 const app = express()
 app.use(express.json())
@@ -11,7 +12,7 @@ const dbpath = path.join(__dirname, 'twitterClone.db')
 const {open} = require('sqlite')
 const sqlite3 = require('sqlite3')
 
-const JWT_SECRET = 'SECRET KEY'
+const JWT_SECRET = process.env.JWT_SECRET
 
 let db = null
 
